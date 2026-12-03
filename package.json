@@ -61,7 +61,7 @@
   },
   "devDependencies": {
     "@sequencemedia/eslint-config-standard": "0.4.9",
-    "@sequencemedia/eslint-config-typescript": "0.2.22",
+    "@sequencemedia/eslint-config-typescript": "0.2.23",
     "@sequencemedia/eslint-merge": "^0.0.100",
     "@types/chai": "^5.2.3",
     "@types/debug": "^4.1.13",

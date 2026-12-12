@@ -308,6 +308,17 @@ export function getMessage ({ message = '' }) {
 }
 
 /**
+ *  @function isGitHub
+ *  @description
+ *  Determine whether the dependency is pinned with "github:"
+ *  @param {string} v
+ *  @returns {boolean}
+ */
+export function isGitHub (v) {
+  return v.startsWith('github:')
+}
+
+/**
  *  @function isNpm
  *  @description
  *  Determine whether the dependency is pinned with "npm:"
@@ -360,6 +371,17 @@ function includeVersionIsExact ([name, version]) {
  */
 function excludeVersionIsExact ([name, version]) {
   return !isExact(version)
+}
+
+/**
+ *  @param {[
+ *    name: string,
+ *    version: string
+ *  ]} entry
+ *  @returns {boolean}
+ */
+function excludeVersionIsGitHub ([name, version]) {
+  return !isGitHub(version)
 }
 
 /**
@@ -487,6 +509,7 @@ export function getDeps (packageDependencies) {
   return (
     Object.entries(packageDependencies)
       .filter(excludeVersionIsExact)
+      .filter(excludeVersionIsGitHub)
       .filter(excludeVersionIsNpm)
       .map(mapToDepsVersion)
   )

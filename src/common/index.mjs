@@ -262,7 +262,7 @@ export function getIgnore ({ ignore = false }) {
  */
 export function getAuthor ({ author = '' }) {
   if (typeof author === 'string') return author
-  if (typeof (author || false) === 'object') {
+  if (typeof (author || false) === 'object' && !Array.isArray(author)) {
     return (
       formatAuthor(
         String(getName(author) ?? ''),
@@ -358,7 +358,7 @@ export function isExact (v) {
  *  ]} entry
  *  @returns {boolean}
  */
-function includeVersionIsExact ([name, version]) {
+export function includeVersionIsExact ([name, version]) {
   return isExact(version)
 }
 
@@ -369,8 +369,8 @@ function includeVersionIsExact ([name, version]) {
  *  ]} entry
  *  @returns {boolean}
  */
-function excludeVersionIsExact ([name, version]) {
-  return !isExact(version)
+export function excludeVersionIsExact (entry) {
+  return !includeVersionIsExact(entry)
 }
 
 /**
@@ -380,8 +380,8 @@ function excludeVersionIsExact ([name, version]) {
  *  ]} entry
  *  @returns {boolean}
  */
-function excludeVersionIsGitHub ([name, version]) {
-  return !isGitHub(version)
+export function includeVersionIsGitHub ([name, version]) {
+  return isGitHub(version)
 }
 
 /**
@@ -391,8 +391,52 @@ function excludeVersionIsGitHub ([name, version]) {
  *  ]} entry
  *  @returns {boolean}
  */
-function excludeVersionIsNpm ([name, version]) {
-  return !isNpm(version)
+export function excludeVersionIsGitHub (entry) {
+  return !includeVersionIsGitHub(entry)
+}
+
+/**
+ *  @param {[
+ *    name: string,
+ *    version: string
+ *  ]} entry
+ *  @returns {boolean}
+ */
+export function includeVersionIsNpm ([name, version]) {
+  return isNpm(version)
+}
+
+/**
+ *  @param {[
+ *    name: string,
+ *    version: string
+ *  ]} entry
+ *  @returns {boolean}
+ */
+export function excludeVersionIsNpm (entry) {
+  return !includeVersionIsNpm(entry)
+}
+
+/**
+ *  @param {[
+ *    name: string,
+ *    version: string
+ *  ]} entry
+ *  @returns {boolean}
+ */
+export function includeVersionIsPreRelease ([name, version]) {
+  return isPreRelease(version)
+}
+
+/**
+ *  @param {[
+ *    name: string,
+ *    version: string
+ *  ]} entry
+ *  @returns {boolean}
+ */
+export function excludeVersionIsPreRelease (entry) {
+  return !includeVersionIsPreRelease(entry)
 }
 
 /**
@@ -425,12 +469,7 @@ function getMapToDepsExactVersionFromConfiguration (configurationDependencies) {
    *    version: string
    *  }}
    */
-  return function mapToDepsExactVersionFromConfiguration (entry) {
-    const [
-      name,
-      version
-    ] = entry
-
+  return function mapToDepsExactVersionFromConfiguration ([name, version]) {
     return {
       name,
       version: (
@@ -459,19 +498,7 @@ function getMapToDepsExactVersionFromConfiguration (configurationDependencies) {
  *    version: string
  *  }}
  */
-function mapToDepsVersion (entry) {
-  const [
-    name,
-    version
-  ] = entry
-
-  if (isPreRelease(version)) {
-    return {
-      name,
-      version
-    }
-  }
-
+function mapToDepsVersion ([name]) {
   return {
     name,
     version: 'latest'
@@ -511,6 +538,7 @@ export function getDeps (packageDependencies) {
       .filter(excludeVersionIsExact)
       .filter(excludeVersionIsGitHub)
       .filter(excludeVersionIsNpm)
+      .filter(excludeVersionIsPreRelease)
       .map(mapToDepsVersion)
   )
 }

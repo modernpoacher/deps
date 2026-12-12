@@ -3,6 +3,10 @@
  *  @typedef {DepsTypes.DependencyDescriptor} DependencyDescriptor
  *  @typedef {DepsTypes.Package} Package
  *  @typedef {DepsTypes.Configuration} Configuration
+ *  @typedef {[
+ *    name: string,
+ *    version: string
+ *  ]} Entry
  */
 
 import debug from '#deps/src/common/debug'
@@ -352,10 +356,7 @@ export function isExact (v) {
 }
 
 /**
- *  @param {[
- *    name: string,
- *    version: string
- *  ]} entry
+ *  @param {Entry} entry
  *  @returns {boolean}
  */
 export function includeVersionIsExact ([name, version]) {
@@ -363,10 +364,7 @@ export function includeVersionIsExact ([name, version]) {
 }
 
 /**
- *  @param {[
- *    name: string,
- *    version: string
- *  ]} entry
+ *  @param {Entry} entry
  *  @returns {boolean}
  */
 export function excludeVersionIsExact (entry) {
@@ -374,10 +372,7 @@ export function excludeVersionIsExact (entry) {
 }
 
 /**
- *  @param {[
- *    name: string,
- *    version: string
- *  ]} entry
+ *  @param {Entry} entry
  *  @returns {boolean}
  */
 export function includeVersionIsGitHub ([name, version]) {
@@ -385,10 +380,7 @@ export function includeVersionIsGitHub ([name, version]) {
 }
 
 /**
- *  @param {[
- *    name: string,
- *    version: string
- *  ]} entry
+ *  @param {Entry} entry
  *  @returns {boolean}
  */
 export function excludeVersionIsGitHub (entry) {
@@ -396,10 +388,7 @@ export function excludeVersionIsGitHub (entry) {
 }
 
 /**
- *  @param {[
- *    name: string,
- *    version: string
- *  ]} entry
+ *  @param {Entry} entry
  *  @returns {boolean}
  */
 export function includeVersionIsNpm ([name, version]) {
@@ -407,10 +396,7 @@ export function includeVersionIsNpm ([name, version]) {
 }
 
 /**
- *  @param {[
- *    name: string,
- *    version: string
- *  ]} entry
+ *  @param {Entry} entry
  *  @returns {boolean}
  */
 export function excludeVersionIsNpm (entry) {
@@ -418,10 +404,7 @@ export function excludeVersionIsNpm (entry) {
 }
 
 /**
- *  @param {[
- *    name: string,
- *    version: string
- *  ]} entry
+ *  @param {Entry} entry
  *  @returns {boolean}
  */
 export function includeVersionIsPreRelease ([name, version]) {
@@ -429,10 +412,7 @@ export function includeVersionIsPreRelease ([name, version]) {
 }
 
 /**
- *  @param {[
- *    name: string,
- *    version: string
- *  ]} entry
+ *  @param {Entry} entry
  *  @returns {boolean}
  */
 export function excludeVersionIsPreRelease (entry) {
@@ -450,20 +430,14 @@ export function excludeVersionIsPreRelease (entry) {
  *  Each entry is mapped to the same package name in `configurationDependencies` if it
  *  appears there. Otherwise, the `packageDependencies` version is used
  *  @param {Record<string, string>} configurationDependencies
- *  @returns {(entry: [
- *    name: string,
- *    version: string
- *  ]) => {
+ *  @returns {(entry: Entry) => {
  *    name: string,
  *    version: string
  *  }}
  */
 function getMapToDepsExactVersionFromConfiguration (configurationDependencies) {
   /**
-   *  @param {[
-   *    name: string,
-   *    version: string
-   *  ]} entry
+   *  @param {Entry} entry
    *  @returns {{
    *    name: string,
    *    version: string
@@ -489,10 +463,7 @@ function getMapToDepsExactVersionFromConfiguration (configurationDependencies) {
  *
  *  Where the version is a pre-release, that version is used. Otherwise the version is
  *  set to `latest` to ensure that package is updated
- *  @param {[
- *    name: string,
- *    version: string
- *  ]} entry
+ *  @param {Entry} entry
  *  @returns {{
  *    name: string,
  *    version: string

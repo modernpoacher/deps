@@ -308,6 +308,17 @@ export function getMessage ({ message = '' }) {
 }
 
 /**
+ *  @function isNpm
+ *  @description
+ *  Determine whether the dependency is pinned with "npm:"
+ *  @param {string} v
+ *  @returns {boolean}
+ */
+export function isNpm (v) {
+  return v.startsWith('npm:')
+}
+
+/**
  *  @function isPreRelease
  *  @description
  *  Determine whether the dependency is a pre-release with a Regular Expression
@@ -349,6 +360,17 @@ function includeVersionIsExact ([name, version]) {
  */
 function excludeVersionIsExact ([name, version]) {
   return !isExact(version)
+}
+
+/**
+ *  @param {[
+ *    name: string,
+ *    version: string
+ *  ]} entry
+ *  @returns {boolean}
+ */
+function excludeVersionIsNpm ([name, version]) {
+  return !isNpm(version)
 }
 
 /**
@@ -465,6 +487,7 @@ export function getDeps (packageDependencies) {
   return (
     Object.entries(packageDependencies)
       .filter(excludeVersionIsExact)
+      .filter(excludeVersionIsNpm)
       .map(mapToDepsVersion)
   )
 }

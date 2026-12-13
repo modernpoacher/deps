@@ -60,8 +60,8 @@
     "supports-color": "^11.0.0"
   },
   "devDependencies": {
-    "@sequencemedia/eslint-config-standard": "0.4.14",
-    "@sequencemedia/eslint-config-typescript": "0.2.31",
+    "@sequencemedia/eslint-config-standard": "0.4.15",
+    "@sequencemedia/eslint-config-typescript": "0.2.33",
     "@sequencemedia/eslint-merge": "^0.0.101",
     "@types/chai": "^5.2.3",
     "@types/debug": "^4.1.13",
